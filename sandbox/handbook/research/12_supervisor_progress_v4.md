@@ -18,3 +18,6 @@ Dr. Faisal Rehman ko dikha sakein. Is mein:
 ## Dikhate waqt yaad rakhein
 - Headline +8.6 hai, +53.9 nahi.
 - Stage 2 pe PAH vs τ-rule abhi pakka nahi — yeh report mein saaf likha hai.
+
+## Standalone HTML file (19 Oct 2026)
+`docs/research/PAH_Thesis_Progress.html` — wahi report (Version 4) mukammal HTML file ki shakal mein. Double-click karein to kisi bhi browser mein khul jaati hai, internet ke baghair bhi (sirf fonts ke liye internet chahiye; na ho to aam font dikhega). Saare graphs file ke andar hi hain. Email ya USB se bheji ja sakti hai.
