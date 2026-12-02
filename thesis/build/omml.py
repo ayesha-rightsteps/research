@@ -28,7 +28,7 @@ SYMBOLS = {
     'cdot': '·', 'times': '×', 'le': '≤', 'leq': '≤', 'ge': '≥', 'geq': '≥', 'ne': '≠', 'neq': '≠',
     'in': '∈', 'notin': '∉', 'approx': '≈', 'sim': '∼', 'nabla': '∇', 'partial': '∂', 'infty': '∞',
     'lVert': '‖', 'rVert': '‖', 'Vert': '‖', 'mid': '|', 'to': '→', 'rightarrow': '→', 'leftarrow': '←',
-    'gets': '←', 'pm': '±', 'mp': '∓', 'ldots': '…', 'cdots': '⋯', 'forall': '∀', 'exists': '∃',
+    'gets': '←', 'iff': '⇔', 'emptyset': '∅', 'Leftrightarrow': '⇔', 'pm': '±', 'mp': '∓', 'ldots': '…', 'cdots': '⋯', 'forall': '∀', 'exists': '∃',
     'subseteq': '⊆', 'cup': '∪', 'cap': '∩', 'langle': '⟨', 'rangle': '⟩', 'lfloor': '⌊', 'rfloor': '⌋',
     'triangleq': '≜', 'equiv': '≡', 'propto': '∝', 'ell': 'ℓ', 'prime': '′', 'star': '⋆', 'circ': '∘',
     'lbrace': '{', 'rbrace': '}', '{': '{', '}': '}', '|': '‖', '%': '%', '#': '#', '&': '&', '_': '_',

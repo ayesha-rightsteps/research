@@ -1,14 +1,15 @@
 # Thesis build
 
-Builds `thesis/output/Thesis_v3.docx` in the COMSATS MS thesis template format.
+Builds `thesis/output/Thesis_v4.docx` in the COMSATS MS thesis template format.
 
 ## How to rebuild (from the `ayesha/` folder)
 
 ```
-sandbox/venv/bin/python3 thesis/build/make_figures_v3.py # result figures, academic style -> output/figures_v3/
-sandbox/venv/bin/python3 thesis/build/make_diagrams.py   # framework diagram (Chapter 3)
-sandbox/venv/bin/python3 thesis/build/make_env_figure.py 9 11 2   # simulation environment figure (Chapter 3)
-sandbox/venv/bin/python3 thesis/build/build_thesis.py    # the Word file
+sandbox/venv/bin/python3 thesis/build/make_figures_v1fix.py      # v1-style result figures (label fixes) -> output/figures_v1_regenerated/
+#   then copy the used figures into output/figures_v1/ (list in sessions/2026-11-30.md, section 8)
+sandbox/venv/bin/python3 thesis/build/make_diagrams_v1.py        # v1 framework diagram -> output/figures_v1/
+sandbox/venv/bin/python3 thesis/build/gen_appendix_results.py    # Appendix B tables from the evaluation files
+sandbox/venv/bin/python3 thesis/build/build_thesis.py            # the Word file (Thesis_v4.docx, figures from figures_v1/)
 ```
 
 ## Files

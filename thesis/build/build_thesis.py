@@ -1,5 +1,5 @@
 """
-build_thesis.py -- builds thesis/output/Thesis_v3.docx from the content files.
+build_thesis.py -- builds thesis/output/Thesis_v4.docx from the content files.
 
 Run:  sandbox/venv/bin/python3 thesis/build/build_thesis.py
 
@@ -9,7 +9,8 @@ Content markup (files in thesis/build/content/):
   blank line                       new paragraph
   - item / 1. item                 bullet / numbered list
   $$ latex $$ {#eq:key}            numbered display equation (native Word equation)
-  ![caption](file.png){#fig:key w=5.6}    figure from thesis/output/figures_v3/
+  ![caption](file.png){#fig:key w=5.6}    figure from thesis/output/figures_v1/
+  Algorithm: caption {#alg:key}           followed by pseudo-code lines (two leading spaces = one indent level)
   Table: caption {#tab:key w=2,1,1}       followed by | a | b | rows (first row = header), optional
   Note: text                               note under the previous table
   inline: $latex$  [@key] or [@a; @b]  @fig:key @tab:key @eq:key @sec:key @ch:key @app:key
@@ -25,14 +26,14 @@ from docx_builder import ThesisDoc
 from content.references import REFS
 from content.meta import META, ABBREVIATIONS
 
-FIG_DIR = os.path.abspath(os.path.join(HERE, '..', 'output', 'figures_v3'))   # each figure set has its own folder
-OUT = os.path.abspath(os.path.join(HERE, '..', 'output', 'Thesis_v3.docx'))
+FIG_DIR = os.path.abspath(os.path.join(HERE, '..', 'output', 'figures_v1'))   # each figure set has its own folder
+OUT = os.path.abspath(os.path.join(HERE, '..', 'output', 'Thesis_v4.docx'))
 CONTENT = os.path.join(HERE, 'content')
 CHAPTERS = ['ch1_introduction.md', 'ch2_literature.md', 'ch3_methods.md', 'ch4_results.md', 'ch5_conclusion.md']
-APPENDICES = ['appendix.md']
+APPENDICES = ['appendix.md', 'appendix_results.md', 'appendix_glossary.md']
 
 LABEL = re.compile(r'\s*\{#([a-z]+:[\w-]+)([^}]*)\}\s*$')
-INLINE = re.compile(r'(\$[^$]+\$|\[@[^\]]+\]|@(?:fig|tab|eq|sec|ch|app):[\w-]+|\*\*[^*]+\*\*|\*[^*]+\*|\[\[[^\]]+\]\])')
+INLINE = re.compile(r'(\$[^$]+\$|\[@[^\]]+\]|@(?:fig|tab|eq|sec|ch|app|alg):[\w-]+|\*\*[^*]+\*\*|\*[^*]+\*|\[\[[^\]]+\]\])')
 
 
 # ------------------------------------------------------------------------------------------------ parsing
@@ -77,10 +78,10 @@ class Numbering:
             for b in read_blocks(os.path.join(CONTENT, f)):
                 first = b[0]
                 if first.startswith('#A '):
-                    app += 1; key = chr(ord('A') + app - 1); sec = 0; fig = tab = eq = 0; prefix = key
+                    app += 1; key = chr(ord('A') + app - 1); sec = 0; fig = tab = eq = alg = 0; prefix = key
                     _, lab, _ = split_label(first[3:]); lab and self.labels.__setitem__(lab, 'Appendix ' + key)
                 elif first.startswith('# '):
-                    chap += 1; sec = 0; fig = tab = eq = 0; prefix = str(chap)
+                    chap += 1; sec = 0; fig = tab = eq = alg = 0; prefix = str(chap)
                     _, lab, _ = split_label(first[2:]); lab and self.labels.__setitem__(lab, 'Chapter %d' % chap)
                 elif first.startswith('## '):
                     sec += 1; sub = 0
@@ -100,6 +101,10 @@ class Numbering:
                     tab += 1
                     _, lab, _ = split_label(first)
                     lab and self.labels.__setitem__(lab, 'Table %s.%d' % (prefix, tab))
+                elif first.startswith('Algorithm:'):
+                    alg += 1
+                    _, lab, _ = split_label(first)
+                    lab and self.labels.__setitem__(lab, 'Algorithm %s.%d' % (prefix, alg))
                 for ln in b:
                     for mt in re.finditer(r'\[@([^\]]+)\]', ln):
                         for k in mt.group(1).split(';'):
@@ -157,11 +162,11 @@ def render(doc, files, num):
         for b in read_blocks(os.path.join(CONTENT, f)):
             first = b[0]
             if first.startswith('#A '):
-                app += 1; key = chr(ord('A') + app - 1); prefix = key; sec = 0; fig = tab = eq = 0
+                app += 1; key = chr(ord('A') + app - 1); prefix = key; sec = 0; fig = tab = eq = alg = 0
                 title, _, _ = split_label(first[3:])
                 doc.chapter_heading('Appendix ' + key, title)
             elif first.startswith('# '):
-                chap += 1; prefix = str(chap); sec = 0; fig = tab = eq = 0
+                chap += 1; prefix = str(chap); sec = 0; fig = tab = eq = alg = 0
                 title, _, _ = split_label(first[2:])
                 if chap == 1:
                     doc.start_main_matter()
@@ -204,6 +209,12 @@ def render(doc, files, num):
                         continue
                     rows.append([inline(c, num) for c in cells])
                 doc.table([('text', 'Table %s.%d: ' % (prefix, tab), {'b'})] + inline(cap, num), rows, widths, note)
+            elif first.startswith('Algorithm:'):
+                alg += 1
+                body, _, _ = split_label(first)
+                cap = body[len('Algorithm:'):].strip()
+                lines = [((len(ln) - len(ln.lstrip(' '))) // 2, inline(ln.strip(), num)) for ln in b[1:]]
+                doc.algorithm([('text', 'Algorithm %s.%d: ' % (prefix, alg), {'b'})] + inline(cap, num), lines)
             elif first.startswith('- ') or re.match(r'\d+\. ', first):
                 items, cur = [], None
                 for ln in b:
@@ -362,6 +373,7 @@ def front_matter(doc):
     doc.front_heading('Table of Contents'); doc.toc('toc'); doc.page_break()
     doc.front_heading('List of Figures'); doc.toc('lof'); doc.page_break()
     doc.front_heading('List of Tables'); doc.toc('lot'); doc.page_break()
+    doc.front_heading('List of Algorithms'); doc.toc('loa'); doc.page_break()
     doc.front_heading('List of Abbreviations')
     rows = [[[('text', a, {'b'})], [('text', b, set())]] for a, b in sorted(ABBREVIATIONS.items(), key=lambda x: x[0].lower())]
     t = doc.doc.add_table(rows=len(rows), cols=2)

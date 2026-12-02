@@ -130,4 +130,71 @@ REFS = {
                    'Systems (NeurIPS)*, 2021, pp. 29304-29320.',
     'bengio2009': 'Y. Bengio, J. Louradour, R. Collobert, and J. Weston, "Curriculum learning," in *Proc. Int. Conf. '
                   'Machine Learning (ICML)*, 2009, pp. 41-48.',
+    # ---- added for v4 (standard references; check details once more before submission)
+    'hayat2016': 'S. Hayat, E. Yanmaz, and R. Muzaffar, "Survey on unmanned aerial vehicle networks for civil '
+                 'applications: A communications viewpoint," *IEEE Communications Surveys & Tutorials*, vol. 18, '
+                 'no. 4, pp. 2624-2661, 2016.',
+    'shakhatreh2019': 'H. Shakhatreh et al., "Unmanned aerial vehicles (UAVs): A survey on civil applications and key '
+                      'research challenges," *IEEE Access*, vol. 7, pp. 48572-48634, 2019.',
+    'erdelj2017': 'M. Erdelj, E. Natalizio, K. R. Chowdhury, and I. F. Akyildiz, "Help from the sky: Leveraging UAVs '
+                  'for disaster management," *IEEE Pervasive Computing*, vol. 16, no. 1, pp. 24-32, 2017.',
+    'chung2018': 'S.-J. Chung, A. A. Paranjape, P. Dames, S. Shen, and V. Kumar, "A survey on aerial swarm robotics," '
+                 '*IEEE Transactions on Robotics*, vol. 34, no. 4, pp. 837-855, 2018.',
+    'bellman1957': 'R. Bellman, *Dynamic Programming*. Princeton, NJ, USA: Princeton University Press, 1957.',
+    'puterman1994': 'M. L. Puterman, *Markov Decision Processes: Discrete Stochastic Dynamic Programming*. New York, '
+                    'NY, USA: Wiley, 1994.',
+    'kaelbling1998': 'L. P. Kaelbling, M. L. Littman, and A. R. Cassandra, "Planning and acting in partially observable '
+                     'stochastic domains," *Artificial Intelligence*, vol. 101, no. 1-2, pp. 99-134, 1998.',
+    'bernstein2002': 'D. S. Bernstein, R. Givan, N. Immerman, and S. Zilberstein, "The complexity of decentralized '
+                     'control of Markov decision processes," *Mathematics of Operations Research*, vol. 27, no. 4, '
+                     'pp. 819-840, 2002.',
+    'watkins1992': 'C. J. C. H. Watkins and P. Dayan, "Q-learning," *Machine Learning*, vol. 8, no. 3-4, pp. 279-292, '
+                   '1992.',
+    'williams1992': 'R. J. Williams, "Simple statistical gradient-following algorithms for connectionist reinforcement '
+                    'learning," *Machine Learning*, vol. 8, no. 3-4, pp. 229-256, 1992.',
+    'konda2000': 'V. R. Konda and J. N. Tsitsiklis, "Actor-critic algorithms," in *Advances in Neural Information '
+                 'Processing Systems (NIPS)*, vol. 12, 2000, pp. 1008-1014.',
+    'schulman2015': 'J. Schulman, S. Levine, P. Abbeel, M. Jordan, and P. Moritz, "Trust region policy optimization," '
+                    'in *Proc. Int. Conf. Machine Learning (ICML)*, 2015, pp. 1889-1897.',
+    'mnih2016': 'V. Mnih et al., "Asynchronous methods for deep reinforcement learning," in *Proc. Int. Conf. Machine '
+                'Learning (ICML)*, 2016, pp. 1928-1937.',
+    'lillicrap2016': 'T. P. Lillicrap et al., "Continuous control with deep reinforcement learning," in *Proc. Int. '
+                     'Conf. Learning Representations (ICLR)*, 2016.',
+    'engstrom2020': 'L. Engstrom et al., "Implementation matters in deep policy gradients: A case study on PPO and '
+                    'TRPO," in *Proc. Int. Conf. Learning Representations (ICLR)*, 2020.',
+    'andrychowicz2021': 'M. Andrychowicz et al., "What matters in on-policy reinforcement learning? A large-scale '
+                        'empirical study," in *Proc. Int. Conf. Learning Representations (ICLR)*, 2021.',
+    'tan1993': 'M. Tan, "Multi-agent reinforcement learning: Independent vs. cooperative agents," in *Proc. Int. Conf. '
+               'Machine Learning (ICML)*, 1993, pp. 330-337.',
+    'busoniu2008': 'L. Buşoniu, R. Babuška, and B. De Schutter, "A comprehensive survey of multiagent reinforcement '
+                   'learning," *IEEE Transactions on Systems, Man, and Cybernetics, Part C*, vol. 38, no. 2, '
+                   'pp. 156-172, 2008.',
+    'claus1998': 'C. Claus and C. Boutilier, "The dynamics of reinforcement learning in cooperative multiagent '
+                 'systems," in *Proc. AAAI Conf. Artificial Intelligence*, 1998, pp. 746-752.',
+    'burkard2009': 'R. Burkard, M. Dell\'Amico, and S. Martello, *Assignment Problems*. Philadelphia, PA, USA: SIAM, '
+                   '2009.',
+    'kuchar2000': 'J. K. Kuchar and L. C. Yang, "A review of conflict detection and resolution modeling methods," '
+                  '*IEEE Transactions on Intelligent Transportation Systems*, vol. 1, no. 4, pp. 179-189, 2000.',
+    'hoy2015': 'M. Hoy, A. S. Matveev, and A. V. Savkin, "Algorithms for collision-free navigation of mobile robots in '
+               'complex cluttered environments: A survey," *Robotica*, vol. 33, no. 3, pp. 463-497, 2015.',
+    'chen2017': 'Y. F. Chen, M. Liu, M. Everett, and J. P. How, "Decentralized non-communicating multiagent collision '
+                'avoidance with deep reinforcement learning," in *Proc. IEEE Int. Conf. Robotics and Automation '
+                '(ICRA)*, 2017, pp. 285-292.',
+    'long2018': 'P. Long, T. Fan, X. Liao, W. Liu, H. Zhang, and J. Pan, "Towards optimally decentralized multi-robot '
+                'collision avoidance via deep reinforcement learning," in *Proc. IEEE Int. Conf. Robotics and '
+                'Automation (ICRA)*, 2018, pp. 6252-6259.',
+    'everett2018': 'M. Everett, Y. F. Chen, and J. P. How, "Motion planning among dynamic, decision-making agents with '
+                   'deep reinforcement learning," in *Proc. IEEE/RSJ Int. Conf. Intelligent Robots and Systems (IROS)*, '
+                   '2018, pp. 3052-3059.',
+    'vanmoffaert2014': 'K. Van Moffaert and A. Nowé, "Multi-objective reinforcement learning using sets of Pareto '
+                       'dominating policies," *Journal of Machine Learning Research*, vol. 15, pp. 3483-3512, 2014.',
+    'abels2019': 'A. Abels, D. M. Roijers, T. Lenaerts, A. Nowé, and D. Steckelmacher, "Dynamic weights in '
+                 'multi-objective deep reinforcement learning," in *Proc. Int. Conf. Machine Learning (ICML)*, 2019, '
+                 'pp. 11-20.',
+    'narvekar2020': 'S. Narvekar, B. Peng, M. Leonetti, J. Sinapov, M. E. Taylor, and P. Stone, "Curriculum learning '
+                    'for reinforcement learning domains: A framework and survey," *Journal of Machine Learning '
+                    'Research*, vol. 21, no. 181, pp. 1-50, 2020.',
+    'ba2016': 'J. L. Ba, J. R. Kiros, and G. E. Hinton, "Layer normalization," arXiv:1607.06450, 2016.',
+    'he2016': 'K. He, X. Zhang, S. Ren, and J. Sun, "Deep residual learning for image recognition," in *Proc. IEEE '
+              'Conf. Computer Vision and Pattern Recognition (CVPR)*, 2016, pp. 770-778.',
 }

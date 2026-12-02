@@ -142,7 +142,8 @@ class ThesisDoc:
         heading('Heading 2', 14, True, False, 12, 6, 1)
         heading('Heading 3', 14, False, False, 12, 6, 2)
 
-        for name, align in (('FrontHeading', 'c'), ('FigCaption', 'c'), ('TabCaption', 'l'), ('TableText', 'l'),
+        for name, align in (('FrontHeading', 'c'), ('FigCaption', 'c'), ('TabCaption', 'l'), ('AlgCaption', 'l'),
+                            ('AlgLine', 'l'), ('TableText', 'l'),
                             ('EquationLine', 'l'), ('RefEntry', 'l'), ('Centered', 'c'), ('NoteText', 'l')):
             s = st.add_style(name, 1)
             s.base_style = normal
@@ -154,6 +155,12 @@ class ThesisDoc:
             s = st[n]; _set_font(s, 11)
             s.paragraph_format.line_spacing = 1.15
             s.paragraph_format.space_before = Pt(4); s.paragraph_format.space_after = Pt(12)
+        ac = st['AlgCaption']; _set_font(ac, 11)
+        ac.paragraph_format.line_spacing = 1.0; ac.paragraph_format.space_before = Pt(2); ac.paragraph_format.space_after = Pt(2)
+        ac.paragraph_format.keep_with_next = True
+        al = st['AlgLine']; _set_font(al, 10.5)
+        al.paragraph_format.line_spacing = 1.0; al.paragraph_format.space_before = Pt(0); al.paragraph_format.space_after = Pt(1)
+        al.paragraph_format.keep_with_next = True
         st['TabCaption'].paragraph_format.keep_with_next = True
         st['TabCaption'].paragraph_format.space_after = Pt(4)
         tt = st['TableText']; _set_font(tt, 10)
@@ -326,12 +333,38 @@ class ThesisDoc:
             self.para(space_after=0).paragraph_format.line_spacing = 1.0
         return t
 
+    def algorithm(self, caption_pieces, lines):
+        """Pseudo-code box: caption row, then numbered lines; lines = [(indent_level, pieces)]."""
+        t = self.doc.add_table(rows=2, cols=1)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        _cell_borders(t)
+        for r in t.rows:
+            cant = OxmlElement('w:cantSplit'); cant.set(qn('w:val'), 'true'); r._tr.get_or_add_trPr().append(cant)
+        cap = t.cell(0, 0)
+        cap.width = Inches(TEXT_WIDTH_IN)
+        cp = cap.paragraphs[0]
+        cp.style = self.doc.styles['AlgCaption']
+        self.runs(cp, caption_pieces, size=11)
+        body = t.cell(1, 0)
+        body.width = Inches(TEXT_WIDTH_IN)
+        for k, (level, pieces) in enumerate(lines, 1):
+            q = body.paragraphs[0] if k == 1 else body.add_paragraph()
+            q.style = self.doc.styles['AlgLine']
+            q.paragraph_format.left_indent = Inches(0.35 + 0.3 * level)
+            q.paragraph_format.first_line_indent = Inches(-0.35)
+            self.runs(q, [('text', '%d:\t' % k, set())] + pieces, size=10.5)
+            q.paragraph_format.tab_stops.add_tab_stop(Inches(0.35 + 0.3 * level))
+        self.para(space_after=6).paragraph_format.line_spacing = 1.0
+        return t
+
     def toc(self, kind):
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         instr = {'toc': 'TOC \\o "1-3" \\h \\z \\u',
                  'lof': 'TOC \\h \\z \\t "FigCaption,1"',
-                 'lot': 'TOC \\h \\z \\t "TabCaption,1"'}[kind]
+                 'lot': 'TOC \\h \\z \\t "TabCaption,1"',
+                 'loa': 'TOC \\h \\z \\t "AlgCaption,1"'}[kind]
         r = _field(p, instr, 'Right-click here and choose "Update Field" (or press F9) to build this list.')
         _set_font(r, 12, italic=True)
 
