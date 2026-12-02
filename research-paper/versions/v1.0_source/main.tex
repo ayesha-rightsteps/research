@@ -1,0 +1,53 @@
+% main.tex: master file. Only the preamble and \input lines live here.
+% Build: tectonic --outdir=build main.tex   (or Cmd+Option+B in VS Code with LaTeX Workshop)
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage[colorinlistoftodos,textsize=footnotesize]{todonotes}
+\setlength{\marginparwidth}{2cm}
+
+\graphicspath{{figures/}}
+\sisetup{detect-all}
+\newcommand{\pp}{\,pp}
+\newcommand{\tcol}{\tau_{\text{collision}}}
+\newcommand{\dtar}{d_{\text{target}}}
+\newcommand{\ncon}{n_{\text{conflict}}}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+\begin{document}
+
+\title{Learning When to Prioritize Safety: A Risk-Based Arbitration Head for Joint Dynamic Target Assignment and Collision Avoidance in Multi-UAV Systems}
+
+\author{Ayesha~Khalil,
+        Faisal~Rehman,
+        and~Ehzaz~Mustafa%
+\thanks{A. Khalil, F. Rehman and E. Mustafa are with the Department of Computer Science, COMSATS University Islamabad, Abbottabad Campus, Abbottabad, Pakistan.}%
+\thanks{Corresponding author: \todo[inline]{Confirm corresponding author, e-mail addresses and author order with Dr. Faisal Rehman.}}}
+
+\markboth{Manuscript draft}{Khalil \MakeLowercase{\textit{et al.}}: Risk-Based Arbitration for Multi-UAV Coordination}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methodology}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+\input{sections/99_declarations}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

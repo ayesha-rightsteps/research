@@ -1,0 +1,1754 @@
+{
+ "hayat2016": {
+  "expected_year": 2016,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Survey on Unmanned Aerial Vehicle Networks for Civil Applications: A Communications Viewpoint",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Samira",
+     "Hayat"
+    ],
+    [
+     "Evsen",
+     "Yanmaz"
+    ],
+    [
+     "Raheeb",
+     "Muzaffar"
+    ]
+   ],
+   "year": 2016,
+   "container": "IEEE Communications Surveys &amp; Tutorials",
+   "volume": "18",
+   "issue": "4",
+   "pages": "2624-2661",
+   "article": null,
+   "doi": "10.1109/comst.2016.2560343",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "chung2018": {
+  "expected_year": 2018,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "A Survey on Aerial Swarm Robotics",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Soon-Jo",
+     "Chung"
+    ],
+    [
+     "Aditya Avinash",
+     "Paranjape"
+    ],
+    [
+     "Philip",
+     "Dames"
+    ],
+    [
+     "Shaojie",
+     "Shen"
+    ],
+    [
+     "Vijay",
+     "Kumar"
+    ]
+   ],
+   "year": 2018,
+   "container": "IEEE Transactions on Robotics",
+   "volume": "34",
+   "issue": "4",
+   "pages": "837-855",
+   "article": null,
+   "doi": "10.1109/tro.2018.2857475",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "kuhn1955": {
+  "expected_year": 1955,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "The Hungarian method for the assignment problem",
+   "type": "journal-article",
+   "authors": [
+    [
+     "H. W.",
+     "Kuhn"
+    ]
+   ],
+   "year": 2005,
+   "container": "Naval Research Logistics (NRL)",
+   "volume": "52",
+   "issue": "1",
+   "pages": "7-21",
+   "article": null,
+   "doi": "10.1002/nav.20053",
+   "publisher": "Wiley"
+  },
+  "verified": true
+ },
+ "gerkey2004": {
+  "expected_year": 2004,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "A Formal Analysis and Taxonomy of Task Allocation in Multi-Robot Systems",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Brian P.",
+     "Gerkey"
+    ],
+    [
+     "Maja J.",
+     "Matarić"
+    ]
+   ],
+   "year": 2004,
+   "container": "The International Journal of Robotics Research",
+   "volume": "23",
+   "issue": "9",
+   "pages": "939-954",
+   "article": null,
+   "doi": "10.1177/0278364904045564",
+   "publisher": "SAGE Publications"
+  },
+  "verified": true
+ },
+ "choi2009": {
+  "expected_year": 2009,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Consensus-Based Decentralized Auctions for Robust Task Allocation",
+   "type": "journal-article",
+   "authors": [
+    [
+     "",
+     "Han-Lim Choi"
+    ],
+    [
+     "L.",
+     "Brunet"
+    ],
+    [
+     "J.P.",
+     "How"
+    ]
+   ],
+   "year": 2009,
+   "container": "IEEE Transactions on Robotics",
+   "volume": "25",
+   "issue": "4",
+   "pages": "912-926",
+   "article": null,
+   "doi": "10.1109/tro.2009.2022423",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "fiorini1998": {
+  "expected_year": 1998,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Motion Planning in Dynamic Environments Using Velocity Obstacles",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Paolo",
+     "Fiorini"
+    ],
+    [
+     "Zvi",
+     "Shiller"
+    ]
+   ],
+   "year": 1998,
+   "container": "The International Journal of Robotics Research",
+   "volume": "17",
+   "issue": "7",
+   "pages": "760-772",
+   "article": null,
+   "doi": "10.1177/027836499801700706",
+   "publisher": "SAGE Publications"
+  },
+  "verified": true
+ },
+ "kuchar2000": {
+  "expected_year": 2000,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "A review of conflict detection and resolution modeling methods",
+   "type": "journal-article",
+   "authors": [
+    [
+     "J.K.",
+     "Kuchar"
+    ],
+    [
+     "L.C.",
+     "Yang"
+    ]
+   ],
+   "year": 2000,
+   "container": "IEEE Transactions on Intelligent Transportation Systems",
+   "volume": "1",
+   "issue": "4",
+   "pages": "179-189",
+   "article": null,
+   "doi": "10.1109/6979.898217",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "oliehoek2016": {
+  "expected_year": 2016,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "A Concise Introduction to Decentralized POMDPs",
+   "type": "book",
+   "authors": [
+    [
+     "Frans A.",
+     "Oliehoek"
+    ],
+    [
+     "Christopher",
+     "Amato"
+    ]
+   ],
+   "year": 2016,
+   "container": "SpringerBriefs in Intelligent Systems",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "article": null,
+   "doi": "10.1007/978-3-319-28929-8",
+   "publisher": "Springer International Publishing"
+  },
+  "verified": true
+ },
+ "bernstein2002": {
+  "expected_year": 2002,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "The Complexity of Decentralized Control of Markov Decision Processes",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Daniel S.",
+     "Bernstein"
+    ],
+    [
+     "Robert",
+     "Givan"
+    ],
+    [
+     "Neil",
+     "Immerman"
+    ],
+    [
+     "Shlomo",
+     "Zilberstein"
+    ]
+   ],
+   "year": 2002,
+   "container": "Mathematics of Operations Research",
+   "volume": "27",
+   "issue": "4",
+   "pages": "819-840",
+   "article": null,
+   "doi": "10.1287/moor.27.4.819.297",
+   "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "verified": true
+ },
+ "mnih2015": {
+  "expected_year": 2015,
+  "crossref": {
+   "source": "crossref",
+   "match": 0.956,
+   "title": "Human-level control through deep reinforcement learning",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Volodymyr",
+     "Mnih"
+    ],
+    [
+     "Koray",
+     "Kavukcuoglu"
+    ],
+    [
+     "David",
+     "Silver"
+    ],
+    [
+     "Andrei A.",
+     "Rusu"
+    ],
+    [
+     "Joel",
+     "Veness"
+    ],
+    [
+     "Marc G.",
+     "Bellemare"
+    ],
+    [
+     "Alex",
+     "Graves"
+    ],
+    [
+     "Martin",
+     "Riedmiller"
+    ],
+    [
+     "Andreas K.",
+     "Fidjeland"
+    ],
+    [
+     "Georg",
+     "Ostrovski"
+    ],
+    [
+     "Stig",
+     "Petersen"
+    ],
+    [
+     "Charles",
+     "Beattie"
+    ],
+    [
+     "Amir",
+     "Sadik"
+    ],
+    [
+     "Ioannis",
+     "Antonoglou"
+    ],
+    [
+     "Helen",
+     "King"
+    ],
+    [
+     "Dharshan",
+     "Kumaran"
+    ],
+    [
+     "Daan",
+     "Wierstra"
+    ],
+    [
+     "Shane",
+     "Legg"
+    ],
+    [
+     "Demis",
+     "Hassabis"
+    ]
+   ],
+   "year": 2015,
+   "container": "Nature",
+   "volume": "518",
+   "issue": "7540",
+   "pages": "529-533",
+   "article": null,
+   "doi": "10.1038/nature14236",
+   "publisher": "Springer Science and Business Media LLC"
+  },
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "openalex": {
+   "source": "openalex",
+   "title": "Human-level control through deep reinforcement learning",
+   "year": 2015,
+   "venue": "Nature",
+   "doi": "https://doi.org/10.1038/nature14236",
+   "authors": [
+    "Volodymyr Mnih",
+    "Koray Kavukcuoglu",
+    "David Silver",
+    "Andrei A. Rusu",
+    "Joel Veness",
+    "Marc G. Bellemare",
+    "Alex Graves",
+    "Martin Riedmiller",
+    "Andreas K. Fidjeland",
+    "Georg Ostrovski",
+    "Stig Petersen",
+    "Charles Beattie",
+    "Amir Sadik",
+    "Ioannis Antonoglou",
+    "Helen King",
+    "Dharshan Kumaran",
+    "Daan Wierstra",
+    "Shane Legg",
+    "Demis Hassabis"
+   ],
+   "biblio": {
+    "volume": "518",
+    "issue": "7540",
+    "first_page": "529",
+    "last_page": "533"
+   }
+  }
+ },
+ "lowe2017": {
+  "expected_year": 2017,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
+   "year": 2017,
+   "authors": [
+    "Lowe, Ryan",
+    "Wu, Yi",
+    "Tamar, Aviv",
+    "Harb, Jean",
+    "Abbeel, Pieter",
+    "Mordatch, Igor"
+   ],
+   "arxiv": "1706.02275"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
+   "year": 2017,
+   "venue": "neural information processing systems",
+   "doi": "https://doi.org/10.48550/arxiv.1706.02275",
+   "authors": [
+    "Ryan Lowe",
+    "Yi Wu",
+    "Aviv Tamar",
+    "Jean Harb",
+    "Pieter Abbeel",
+    "Igor Mordatch"
+   ],
+   "biblio": {
+    "volume": "30",
+    "issue": null,
+    "first_page": "6379",
+    "last_page": "6390"
+   }
+  }
+ },
+ "yu2022": {
+  "expected_year": 2022,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games",
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Chao",
+     "Yu"
+    ],
+    [
+     "Akash",
+     "Velu"
+    ],
+    [
+     "Eugene",
+     "Vinitsky"
+    ],
+    [
+     "Jiaxuan",
+     "Gao"
+    ],
+    [
+     "Yu",
+     "Wang"
+    ],
+    [
+     "Alexandre",
+     "Bayen"
+    ],
+    [
+     "Yi",
+     "Wu"
+    ]
+   ],
+   "year": 2022,
+   "container": "Advances in Neural Information Processing Systems 35",
+   "volume": null,
+   "issue": null,
+   "pages": "24611-24624",
+   "article": null,
+   "doi": "10.52202/068431-1787",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)"
+  },
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "verified": true
+ },
+ "dewitt2020": {
+  "expected_year": 2020,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Is Independent Learning All You Need in the StarCraft Multi-Agent Challenge?",
+   "year": 2020,
+   "authors": [
+    "de Witt, Christian Schroeder",
+    "Gupta, Tarun",
+    "Makoviichuk, Denys",
+    "Makoviychuk, Viktor",
+    "Torr, Philip H. S.",
+    "Sun, Mingfei",
+    "Whiteson, Shimon"
+   ],
+   "arxiv": "2011.09533"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Is Independent Learning All You Need in the StarCraft Multi-Agent Challenge?",
+   "year": 2020,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.2011.09533",
+   "authors": [
+    "Christian Schroeder de Witt",
+    "Tarun Gupta",
+    "Denys Makoviichuk",
+    "Viktor Makoviychuk",
+    "Philip H. S. Torr",
+    "Mingfei Sun",
+    "Shimon Whiteson"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "schulman2017": {
+  "expected_year": 2017,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Proximal Policy Optimization Algorithms",
+   "year": 2017,
+   "authors": [
+    "Schulman, John",
+    "Wolski, Filip",
+    "Dhariwal, Prafulla",
+    "Radford, Alec",
+    "Klimov, Oleg"
+   ],
+   "arxiv": "1707.06347"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Proximal Policy Optimization Algorithms",
+   "year": 2017,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.1707.06347",
+   "authors": [
+    "John Schulman",
+    "Filip Wolski",
+    "Prafulla Dhariwal",
+    "Alec Radford",
+    "Oleg Klimov"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "schulman2016": {
+  "expected_year": 2016,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+   "year": 2015,
+   "authors": [
+    "Schulman, John",
+    "Moritz, Philipp",
+    "Levine, Sergey",
+    "Jordan, Michael",
+    "Abbeel, Pieter"
+   ],
+   "arxiv": "1506.02438"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+   "year": 2015,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.1506.02438",
+   "authors": [
+    "John Schulman",
+    "Philipp Moritz",
+    "Sergey Levine",
+    "Michael I. Jordan",
+    "Pieter Abbeel"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "kingma2015": {
+  "expected_year": 2015,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Adam: A Method for Stochastic Optimization",
+   "year": 2014,
+   "authors": [
+    "Kingma, Diederik P.",
+    "Ba, Jimmy"
+   ],
+   "arxiv": "1412.6980"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Adam: A Method for Stochastic Optimization",
+   "year": 2014,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.1412.6980",
+   "authors": [
+    "Diederik P. Kingma",
+    "Jimmy Lei Ba"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "velickovic2018": {
+  "expected_year": 2018,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Graph Attention Networks",
+   "year": 2017,
+   "authors": [
+    "Veličković, Petar",
+    "Cucurull, Guillem",
+    "Casanova, Arantxa",
+    "Romero, Adriana",
+    "Liò, Pietro",
+    "Bengio, Yoshua"
+   ],
+   "arxiv": "1710.10903"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Graph Attention Networks",
+   "year": 2017,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.17863/cam.48429",
+   "authors": [
+    "Petar Veličković",
+    "Arantxa Casanova",
+    "Píetro Lió",
+    "Guillem Cucurull",
+    "Adriana Romero",
+    "Yoshua Bengio"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "cho2014": {
+  "expected_year": 2014,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Kyunghyun",
+     "Cho"
+    ],
+    [
+     "Bart",
+     "van Merrienboer"
+    ],
+    [
+     "Caglar",
+     "Gulcehre"
+    ],
+    [
+     "Dzmitry",
+     "Bahdanau"
+    ],
+    [
+     "Fethi",
+     "Bougares"
+    ],
+    [
+     "Holger",
+     "Schwenk"
+    ],
+    [
+     "Yoshua",
+     "Bengio"
+    ]
+   ],
+   "year": 2014,
+   "container": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "volume": null,
+   "issue": null,
+   "pages": "1724-1734",
+   "article": null,
+   "doi": "10.3115/v1/d14-1179",
+   "publisher": "Association for Computational Linguistics"
+  },
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "verified": true
+ },
+ "gronauer2022": {
+  "expected_year": 2022,
+  "crossref": {
+   "source": "crossref",
+   "match": 0.913,
+   "title": "Multi-agent deep reinforcement learning: a survey",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Sven",
+     "Gronauer"
+    ],
+    [
+     "Klaus",
+     "Diepold"
+    ]
+   ],
+   "year": 2022,
+   "container": "Artificial Intelligence Review",
+   "volume": "55",
+   "issue": "2",
+   "pages": "895-943",
+   "article": null,
+   "doi": "10.1007/s10462-021-09996-w",
+   "publisher": "Springer Science and Business Media LLC"
+  },
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "openalex": {
+   "source": "openalex",
+   "title": "Multi-agent deep reinforcement learning: a survey",
+   "year": 2021,
+   "venue": "Artificial Intelligence Review",
+   "doi": "https://doi.org/10.1007/s10462-021-09996-w",
+   "authors": [
+    "Sven Gronauer",
+    "Klaus J. Diepold"
+   ],
+   "biblio": {
+    "volume": "55",
+    "issue": "2",
+    "first_page": "895",
+    "last_page": "943"
+   }
+  }
+ },
+ "roijers2013": {
+  "expected_year": 2013,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "A Survey of Multi-Objective Sequential Decision-Making",
+   "type": "journal-article",
+   "authors": [
+    [
+     "D. M.",
+     "Roijers"
+    ],
+    [
+     "P.",
+     "Vamplew"
+    ],
+    [
+     "S.",
+     "Whiteson"
+    ],
+    [
+     "R.",
+     "Dazeley"
+    ]
+   ],
+   "year": 2013,
+   "container": "Journal of Artificial Intelligence Research",
+   "volume": "48",
+   "issue": null,
+   "pages": "67-113",
+   "article": null,
+   "doi": "10.1613/jair.3987",
+   "publisher": "AI Access Foundation"
+  },
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "verified": true
+ },
+ "hayes2022": {
+  "expected_year": 2022,
+  "crossref": {
+   "source": "crossref",
+   "match": 0.959,
+   "title": "A practical guide to multi-objective reinforcement learning and planning",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Conor F.",
+     "Hayes"
+    ],
+    [
+     "Roxana",
+     "Rădulescu"
+    ],
+    [
+     "Eugenio",
+     "Bargiacchi"
+    ],
+    [
+     "Johan",
+     "Källström"
+    ],
+    [
+     "Matthew",
+     "Macfarlane"
+    ],
+    [
+     "Mathieu",
+     "Reymond"
+    ],
+    [
+     "Timothy",
+     "Verstraeten"
+    ],
+    [
+     "Luisa M.",
+     "Zintgraf"
+    ],
+    [
+     "Richard",
+     "Dazeley"
+    ],
+    [
+     "Fredrik",
+     "Heintz"
+    ],
+    [
+     "Enda",
+     "Howley"
+    ],
+    [
+     "Athirai A.",
+     "Irissappane"
+    ],
+    [
+     "Patrick",
+     "Mannion"
+    ],
+    [
+     "Ann",
+     "Nowé"
+    ],
+    [
+     "Gabriel",
+     "Ramos"
+    ],
+    [
+     "Marcello",
+     "Restelli"
+    ],
+    [
+     "Peter",
+     "Vamplew"
+    ],
+    [
+     "Diederik M.",
+     "Roijers"
+    ]
+   ],
+   "year": 2022,
+   "container": "Autonomous Agents and Multi-Agent Systems",
+   "volume": "36",
+   "issue": "1",
+   "pages": null,
+   "article": "26",
+   "doi": "10.1007/s10458-022-09552-y",
+   "publisher": "Springer Science and Business Media LLC"
+  },
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "openalex": {
+   "source": "openalex",
+   "title": "A practical guide to multi-objective reinforcement learning and planning",
+   "year": 2022,
+   "venue": "Autonomous Agents and Multi-Agent Systems",
+   "doi": "https://doi.org/10.1007/s10458-022-09552-y",
+   "authors": [
+    "Conor F. Hayes",
+    "Roxana Rădulescu",
+    "Eugenio Bargiacchi",
+    "Johan Källström",
+    "Matthew Macfarlane",
+    "Mathieu Reymond",
+    "Timothy Verstraeten",
+    "Luisa Zintgraf",
+    "Richard Dazeley",
+    "Fredrik Heintz",
+    "Enda Howley",
+    "Athirai A. Irissappane",
+    "Patrick Mannion",
+    "Ann Nowé",
+    "Gabriel de Oliveira Ramos",
+    "Marcello Restelli",
+    "Peter W. Vamplew",
+    "Diederik M. Roijers"
+   ],
+   "biblio": {
+    "volume": "36",
+    "issue": "1",
+    "first_page": "26",
+    "last_page": null
+   }
+  }
+ },
+ "abels2019": {
+  "expected_year": 2019,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Dynamic Weights in Multi-Objective Deep Reinforcement Learning",
+   "year": 2018,
+   "authors": [
+    "Abels, Axel",
+    "Roijers, Diederik M.",
+    "Lenaerts, Tom",
+    "Nowé, Ann",
+    "Steckelmacher, Denis"
+   ],
+   "arxiv": "1809.07803"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Dynamic Weights in Multi-Objective Deep Reinforcement Learning",
+   "year": 2018,
+   "venue": "VUBIR (Vrije Universiteit Brussel)",
+   "doi": "https://doi.org/10.48550/arxiv.1809.07803",
+   "authors": [
+    "Axel Abels",
+    "Diederik M. Roijers",
+    "Tom Lenaerts",
+    "Ann Nowé",
+    "Denis Steckelmacher"
+   ],
+   "biblio": {
+    "volume": "97",
+    "issue": null,
+    "first_page": "1",
+    "last_page": "2"
+   }
+  }
+ },
+ "altman1999": {
+  "expected_year": 1999,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Constrained Markov Decision Processes",
+   "type": "monograph",
+   "authors": [
+    [
+     "Eitan",
+     "Altman"
+    ]
+   ],
+   "year": 2021,
+   "container": "",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "article": null,
+   "doi": "10.1201/9781315140223",
+   "publisher": "Routledge"
+  },
+  "verified": true
+ },
+ "achiam2017": {
+  "expected_year": 2017,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Constrained Policy Optimization",
+   "year": 2017,
+   "authors": [
+    "Achiam, Joshua",
+    "Held, David",
+    "Tamar, Aviv",
+    "Abbeel, Pieter"
+   ],
+   "arxiv": "1705.10528"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Constrained Policy Optimization",
+   "year": 2017,
+   "venue": "International Conference on Machine Learning",
+   "doi": "https://doi.org/10.48550/arxiv.1705.10528",
+   "authors": [
+    "Joshua Achiam",
+    "David Held",
+    "Aviv Tamar",
+    "Pieter Abbeel"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "22",
+    "last_page": "31"
+   }
+  }
+ },
+ "garcia2015": {
+  "expected_year": 2015,
+  "crossref": null,
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "openalex": {
+   "source": "openalex",
+   "title": "A comprehensive survey on safe reinforcement learning",
+   "year": 2015,
+   "venue": "Journal of Machine Learning Research",
+   "doi": null,
+   "authors": [
+    "Javier García",
+    "Fernando Fernández"
+   ],
+   "biblio": {
+    "volume": "16",
+    "issue": "1",
+    "first_page": "1437",
+    "last_page": "1480"
+   }
+  }
+ },
+ "ng1999": {
+  "expected_year": 1999,
+  "crossref": null,
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "openalex": {
+   "source": "openalex",
+   "title": "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping",
+   "year": 1999,
+   "venue": "International Conference on Machine Learning",
+   "doi": null,
+   "authors": [
+    "Andrew Y. Ng",
+    "Daishi Harada",
+    "Stuart Russell"
+   ],
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "278",
+    "last_page": "287"
+   }
+  }
+ },
+ "henderson2018": {
+  "expected_year": 2018,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Deep Reinforcement Learning that Matters",
+   "year": 2017,
+   "authors": [
+    "Henderson, Peter",
+    "Islam, Riashat",
+    "Bachman, Philip",
+    "Pineau, Joelle",
+    "Precup, Doina",
+    "Meger, David"
+   ],
+   "arxiv": "1709.06560"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Deep Reinforcement Learning That Matters",
+   "year": 2018,
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "doi": "https://doi.org/10.1609/aaai.v32i1.11694",
+   "authors": [
+    "Peter Henderson",
+    "Riashat Islam",
+    "Philip Bachman",
+    "Joëlle Pineau",
+    "Doina Precup",
+    "David Meger"
+   ],
+   "biblio": {
+    "volume": "32",
+    "issue": "1",
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "agarwal2021": {
+  "expected_year": 2021,
+  "crossref": null,
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "s2_error": "HTTP Error 429: ",
+  "verified": true,
+  "arxiv": {
+   "source": "datacite-arxiv",
+   "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+   "year": 2021,
+   "authors": [
+    "Agarwal, Rishabh",
+    "Schwarzer, Max",
+    "Castro, Pablo Samuel",
+    "Courville, Aaron",
+    "Bellemare, Marc G."
+   ],
+   "arxiv": "2108.13264"
+  },
+  "openalex": {
+   "source": "openalex",
+   "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+   "year": 2021,
+   "venue": "neural information processing systems",
+   "doi": "https://doi.org/10.48550/arxiv.2108.13264",
+   "authors": [
+    "Rishabh Agarwal",
+    "Max Schwarzer",
+    "Pablo Samuel Castro",
+    "Aaron C. Courville",
+    "Marc G. Bellemare"
+   ],
+   "biblio": {
+    "volume": "34",
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   }
+  }
+ },
+ "chen2017": {
+  "expected_year": 2017,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Decentralized non-communicating multiagent collision avoidance with deep reinforcement learning",
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Yu Fan",
+     "Chen"
+    ],
+    [
+     "Miao",
+     "Liu"
+    ],
+    [
+     "Michael",
+     "Everett"
+    ],
+    [
+     "Jonathan P.",
+     "How"
+    ]
+   ],
+   "year": 2017,
+   "container": "2017 IEEE International Conference on Robotics and Automation (ICRA)",
+   "volume": null,
+   "issue": null,
+   "pages": "285-292",
+   "article": null,
+   "doi": "10.1109/icra.2017.7989037",
+   "publisher": "IEEE"
+  },
+  "verified": true
+ },
+ "long2018": {
+  "expected_year": 2018,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Towards Optimally Decentralized Multi-Robot Collision Avoidance via Deep Reinforcement Learning",
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Pinxin",
+     "Long"
+    ],
+    [
+     "Tingxiang",
+     "Fanl"
+    ],
+    [
+     "Xinyi",
+     "Liao"
+    ],
+    [
+     "Wenxi",
+     "Liu"
+    ],
+    [
+     "Hao",
+     "Zhang"
+    ],
+    [
+     "Jia",
+     "Pan"
+    ]
+   ],
+   "year": 2018,
+   "container": "2018 IEEE International Conference on Robotics and Automation (ICRA)",
+   "volume": null,
+   "issue": null,
+   "pages": "6252-6259",
+   "article": null,
+   "doi": "10.1109/icra.2018.8461113",
+   "publisher": "IEEE"
+  },
+  "verified": true
+ },
+ "welch1947": {
+  "expected_year": 1947,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "The Generalization of `Student's' Problem when Several Different Population Variances are Involved",
+   "type": "journal-article",
+   "authors": [
+    [
+     "B. L.",
+     "Welch"
+    ]
+   ],
+   "year": 1947,
+   "container": "Biometrika",
+   "volume": "34",
+   "issue": "1/2",
+   "pages": "28",
+   "article": null,
+   "doi": "10.2307/2332510",
+   "publisher": "JSTOR"
+  },
+  "verified": true
+ },
+ "govinda2025": {
+  "expected_year": 2025,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "A Survey on Deep Reinforcement Learning Applications in Autonomous Systems: Applications, Open Challenges, and Future Directions",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Shruti",
+     "Govinda"
+    ],
+    [
+     "Bouziane",
+     "Brik"
+    ],
+    [
+     "Saad",
+     "Harous"
+    ]
+   ],
+   "year": 2025,
+   "container": "IEEE Transactions on Intelligent Transportation Systems",
+   "volume": "26",
+   "issue": "7",
+   "pages": "11088-11113",
+   "article": null,
+   "doi": "10.1109/tits.2025.3560379",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "tang2024": {
+  "expected_year": 2024,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Dynamic Scene Path Planning of UAVs Based on Deep Reinforcement Learning",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Jin",
+     "Tang"
+    ],
+    [
+     "Yangang",
+     "Liang"
+    ],
+    [
+     "Kebo",
+     "Li"
+    ]
+   ],
+   "year": 2024,
+   "container": "Drones",
+   "volume": "8",
+   "issue": "2",
+   "pages": "60",
+   "article": null,
+   "doi": "10.3390/drones8020060",
+   "publisher": "MDPI AG"
+  },
+  "verified": true
+ },
+ "jarray2025": {
+  "expected_year": 2025,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Dynamic Reward-Based Deep Reinforcement Learning Algorithm for UAV Path Planning in Large-Scale Environments",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Raja",
+     "Jarray"
+    ],
+    [
+     "Imen",
+     "Zaghbani"
+    ],
+    [
+     "Soufiene",
+     "Bouallègue"
+    ]
+   ],
+   "year": 2025,
+   "container": "Procedia Computer Science",
+   "volume": "270",
+   "issue": null,
+   "pages": "692-702",
+   "article": null,
+   "doi": "10.1016/j.procs.2025.09.189",
+   "publisher": "Elsevier BV"
+  },
+  "verified": true
+ },
+ "zhang2025": {
+  "expected_year": 2025,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Large-scale UAV swarm path planning based on mean-field reinforcement learning",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Yaozhong",
+     "ZHANG"
+    ],
+    [
+     "Meiyan",
+     "DING"
+    ],
+    [
+     "Yao",
+     "YUAN"
+    ],
+    [
+     "Jiandong",
+     "ZHANG"
+    ],
+    [
+     "Qiming",
+     "YANG"
+    ],
+    [
+     "Guoqing",
+     "SHI"
+    ],
+    [
+     "Jianming",
+     "JIANG"
+    ]
+   ],
+   "year": 2025,
+   "container": "Chinese Journal of Aeronautics",
+   "volume": "38",
+   "issue": "9",
+   "pages": "103484",
+   "article": "103484",
+   "doi": "10.1016/j.cja.2025.103484",
+   "publisher": "Elsevier BV"
+  },
+  "verified": true
+ },
+ "kong2024": {
+  "expected_year": 2024,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Multi-UAV simultaneous target assignment and path planning based on deep reinforcement learning in dynamic multiple obstacles environments",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Xiaoran",
+     "Kong"
+    ],
+    [
+     "Yatong",
+     "Zhou"
+    ],
+    [
+     "Zhe",
+     "Li"
+    ],
+    [
+     "Shaohai",
+     "Wang"
+    ]
+   ],
+   "year": 2024,
+   "container": "Frontiers in Neurorobotics",
+   "volume": "17",
+   "issue": null,
+   "pages": null,
+   "article": "1302898",
+   "doi": "10.3389/fnbot.2023.1302898",
+   "publisher": "Frontiers Media SA"
+  },
+  "verified": true
+ },
+ "poudel2026": {
+  "expected_year": 2026,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "MAML-Integrated multi-agent reinforcement learning for adaptive coalition-based UAV coordination in disaster scenarios",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Sabitri",
+     "Poudel"
+    ],
+    [
+     "Sangman",
+     "Moh"
+    ]
+   ],
+   "year": 2026,
+   "container": "Internet of Things",
+   "volume": "37",
+   "issue": null,
+   "pages": "101930",
+   "article": "101930",
+   "doi": "10.1016/j.iot.2026.101930",
+   "publisher": "Elsevier BV"
+  },
+  "verified": true
+ },
+ "xu2026": {
+  "expected_year": 2025,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Scalable UAV Multi-Hop Networking via Multi-Agent Reinforcement Learning With Large Language Models",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Yanggang",
+     "Xu"
+    ],
+    [
+     "Jirong",
+     "Zha"
+    ],
+    [
+     "Weijie",
+     "Hong"
+    ],
+    [
+     "Xiangmin",
+     "Yi"
+    ],
+    [
+     "Geng",
+     "Chen"
+    ],
+    [
+     "Jianfeng",
+     "Zheng"
+    ],
+    [
+     "Chen-Chun",
+     "Hsia"
+    ],
+    [
+     "Xinlei",
+     "Chen"
+    ]
+   ],
+   "year": 2026,
+   "container": "IEEE Transactions on Mobile Computing",
+   "volume": "25",
+   "issue": "7",
+   "pages": "11173-11190",
+   "article": null,
+   "doi": "10.1109/tmc.2026.3669346",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "arxiv_error": "HTTP Error 403: Forbidden",
+  "verified": true
+ },
+ "wang2025rally": {
+  "expected_year": 2025,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "RALLY: Role-Adaptive LLM-Driven Yoked Navigation for Agentic UAV Swarms",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Ziyao",
+     "Wang"
+    ],
+    [
+     "Rongpeng",
+     "Li"
+    ],
+    [
+     "Sizhao",
+     "Li"
+    ],
+    [
+     "Yuming",
+     "Xiang"
+    ],
+    [
+     "Haiping",
+     "Wang"
+    ],
+    [
+     "Zhifeng",
+     "Zhao"
+    ],
+    [
+     "Honggang",
+     "Zhang"
+    ]
+   ],
+   "year": 2025,
+   "container": "IEEE Open Journal of Vehicular Technology",
+   "volume": "6",
+   "issue": null,
+   "pages": "2693-2708",
+   "article": null,
+   "doi": "10.1109/ojvt.2025.3610852",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "rezaee2026": {
+  "expected_year": 2026,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Efficient multi-agent deep reinforcement learning algorithm for multi UAV collision avoidance",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Mohammad Reza",
+     "Rezaee"
+    ],
+    [
+     "Nor Asilah Wati",
+     "Abdul Hamid"
+    ],
+    [
+     "Masnida",
+     "Hussin"
+    ],
+    [
+     "Zuriati",
+     "Ahmad Zukarnain"
+    ]
+   ],
+   "year": 2026,
+   "container": "Applied Soft Computing",
+   "volume": "197",
+   "issue": null,
+   "pages": "115145",
+   "article": "115145",
+   "doi": "10.1016/j.asoc.2026.115145",
+   "publisher": "Elsevier BV"
+  },
+  "verified": true
+ },
+ "sheng2026": {
+  "expected_year": 2026,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Dynamic Target Assignment and Cooperative Decision-Making for UAV Swarms Based on Multiagent Reinforcement Learning",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Yuanyuan",
+     "Sheng"
+    ],
+    [
+     "Xianan",
+     "Xie"
+    ],
+    [
+     "Huanyu",
+     "Liu"
+    ],
+    [
+     "Junbao",
+     "Li"
+    ]
+   ],
+   "year": 2026,
+   "container": "IEEE Internet of Things Journal",
+   "volume": "13",
+   "issue": "14",
+   "pages": "30640-30654",
+   "article": null,
+   "doi": "10.1109/jiot.2026.3686066",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ },
+ "shen2026": {
+  "expected_year": 2026,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Deep reinforcement learning-based adaptive collision avoidance method for UAV in joint operational airspace",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Yan",
+     "Shen"
+    ],
+    [
+     "Xuejun",
+     "Zhang"
+    ],
+    [
+     "Yan",
+     "Li"
+    ],
+    [
+     "Weidong",
+     "Zhang"
+    ]
+   ],
+   "year": 2026,
+   "container": "Defence Technology",
+   "volume": "56",
+   "issue": null,
+   "pages": "142-159",
+   "article": null,
+   "doi": "10.1016/j.dt.2025.08.011",
+   "publisher": "Elsevier BV"
+  },
+  "verified": true
+ },
+ "yan2025": {
+  "expected_year": 2025,
+  "crossref": {
+   "source": "crossref",
+   "match": 1.0,
+   "title": "Multi-Agent Reinforcement Learning With Spatial–Temporal Attention for Flocking With Collision Avoidance of a Scalable Fixed-Wing UAV Fleet",
+   "type": "journal-article",
+   "authors": [
+    [
+     "Chao",
+     "Yan"
+    ],
+    [
+     "Chang",
+     "Wang"
+    ],
+    [
+     "Han",
+     "Zhou"
+    ],
+    [
+     "Xiaojia",
+     "Xiang"
+    ],
+    [
+     "Xiangke",
+     "Wang"
+    ],
+    [
+     "Lincheng",
+     "Shen"
+    ]
+   ],
+   "year": 2025,
+   "container": "IEEE Transactions on Intelligent Transportation Systems",
+   "volume": "26",
+   "issue": "2",
+   "pages": "1769-1782",
+   "article": null,
+   "doi": "10.1109/tits.2024.3505929",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "verified": true
+ }
+}

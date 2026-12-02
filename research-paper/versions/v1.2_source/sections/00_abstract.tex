@@ -1,0 +1,15 @@
+\begin{abstract}
+Multi-UAV missions require each vehicle to reach an assigned target while avoiding obstacles and the other vehicles, and the two objectives interact: assignment decisions shape trajectories, and avoidance manoeuvres change which assignment is best.
+Learning-based frameworks usually handle the two objectives in separate modules and combine their rewards with fixed coefficients that cannot adapt during execution.
+This paper proposes a unified Multi-Agent Proximal Policy Optimization (MAPPO) framework in which each UAV observes its current Hungarian assignment, its neighbours in a dynamic conflict graph and a 24-beam LiDAR scan, and a centralized critic estimates mission and safety values with separate heads.
+A lightweight Priority Arbitration Head (PAH) maps the time-to-collision, the distance to the assigned target and the conflict neighbourhood count to a state-dependent arbitration weight between the mission and safety advantages.
+We show analytically that an arbitration weight trained through the policy gradient is biased towards the mission objective in exactly the most dangerous states, because its gradient equals the difference of the two normalized advantages.
+The proposed PAH avoids this bias by regressing the observed safety cost and deriving the weight from the predicted risk.
+Nine methods, including the base-paper methods MAPPO, IPPO, a two-dimensional DA-MAPPO and an IGAT-style graph attention policy, were trained under one protocol with ten seeds at two difficulty levels and evaluated on identical episodes.
+The proposed framework achieved the highest mission success rate, 86.8\% with five UAVs and 82.7\% with eight UAVs.
+With eight UAVs the learned weight improved mission success over a fixed weight of 0.5 by 8.6 percentage points (95\% confidence interval 1.7 to 15.4), and the improvement remained significant in all 31 test conditions taken from the base papers.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Multi-agent reinforcement learning, MAPPO, UAV swarms, dynamic target assignment, collision avoidance, multi-objective reinforcement learning, Hungarian algorithm, conflict graph.
+\end{IEEEkeywords}

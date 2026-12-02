@@ -1,0 +1,192 @@
+\section{Proposed Framework}\label{sec:method}
+
+\Cref{fig:framework} gives an overview of the framework.
+During execution each UAV runs the same small actor network on its own observation.
+During training a centralized critic estimates a mission value and a safety value, and the PAH determines the weight with which the two corresponding advantages enter the actor update.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{framework.png}
+\caption{Overview of the proposed framework. Each UAV observes its Hungarian assignment, its conflict graph neighbours and a LiDAR scan and acts through a shared actor. During training, a centralized critic with separate mission and safety heads computes two advantages, and the Priority Arbitration Head (PAH) weights them with $\alpha$ before the PPO update. The critic and the PAH are not needed during execution.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Problem Formulation}\label{sec:formulation}
+The joint target assignment and collision avoidance task is modelled as a Dec-POMDP~\cite{oliehoek2016}
+\begin{equation}
+\langle \mathcal{N}, S, \{A_i\}, P, \{O_i\}, r, \gamma \rangle,
+\label{eq:decpomdp}
+\end{equation}
+where $\mathcal{N}$ is the set of $N$ UAVs, $S$ the state space (positions and velocities of all UAVs and targets and the obstacle layout), $A_i$ the continuous action space of UAV $i$, $P$ the transition function, $O_i$ the observation space of UAV $i$, $r$ the reward function and $\gamma$ the discount factor.
+Each UAV is responsible for exactly one target at any time, and the assignment $\sigma$ of targets to UAVs may change during an episode.
+An episode succeeds when every UAV is within the target radius $R_{\text{tgt}}$ of its currently assigned target without any collision having occurred,
+\begin{equation}
+\text{success} \iff \forall i \in \mathcal{N}: \lVert p_i - g_{\sigma(i)} \rVert \le R_{\text{tgt}},
+\label{eq:success}
+\end{equation}
+where $p_i$ is the position of UAV $i$ and $g_{\sigma(i)}$ that of its assigned target, following the success definition of DA-MAPPO~\cite{sheng2026}.
+An episode fails at the first collision between two UAVs or between a UAV and an obstacle, and it is truncated after 500 decision steps.
+
+\subsection{Simulation Environment}\label{sec:env}
+The environment is a two-dimensional square world of side $W = 500$~m.
+UAVs are holonomic point masses; the action of UAV $i$ is a velocity command $a_i$ with each component clipped to $[-5, 5]$~m per step, and the position is updated as $p_{i,t+1} = \text{clip}(p_{i,t} + a_{i,t}, 0, W)$.
+Targets move at 1~m per step in a random initial direction and reflect off the boundaries and the obstacles.
+Obstacles are static circles of radius 12~m, placed so that they do not overlap and keep at least 20~m from every start position and target.
+A collision occurs when two UAVs are closer than $R_{\text{col}} = 3$~m or when a UAV is closer than 3~m to an obstacle surface, and a UAV has reached its target within $R_{\text{tgt}} = 25$~m.
+Two difficulty stages are used: Stage~2 has five UAVs and ten obstacles, and Stage~3 has eight UAVs and twenty obstacles (\cref{fig:env}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{env_illustration.png}
+\caption{Initial configuration of a Stage~3 episode with eight UAVs, their Hungarian-assigned targets, twenty circular obstacles and the 24 LiDAR beams of one UAV.}
+\label{fig:env}
+\end{figure}
+
+\subsection{Observation Space}\label{sec:obs}
+Each UAV receives a local observation of 50 elements that encodes assignment and avoidance information together (\cref{tab:obs}).
+
+\begin{table}[!t]
+\centering
+\caption{Observation vector of one UAV}
+\label{tab:obs}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Component & Size & Scaling \\
+\midrule
+Own position & 2 & $/500$ \\
+Own velocity & 2 & $/5$ \\
+Relative position of the assigned target & 2 & $/500$ \\
+LiDAR ranges (24 beams, \SI{15}{\degree} apart) & 24 & $/100$ \\
+Four conflict neighbour slots & 20 & $/500$, $/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Hungarian target assignment.}
+At the start of every episode and after every decision step, targets are reassigned by solving
+\begin{equation}
+\sigma_t = \arg\min_{\sigma} \sum_{i=1}^{N} \lVert p_i(t) - g_{\sigma(i)}(t) \rVert
+\label{eq:hungarian}
+\end{equation}
+over all one-to-one assignments with the Hungarian algorithm~\cite{kuhn1955}.
+A UAV may therefore switch to another target when the targets move, which is the real-time reassignment mechanism of DA-MAPPO~\cite{sheng2026}.
+
+\textit{Dynamic conflict graph.}
+Following IGAT-MARL~\cite{rezaee2026} and the conflict detection literature~\cite{kuchar2000}, for two UAVs with relative position $p_{ij}$ and relative velocity $v_{ij}$ the TCPA and the DCPA restricted to a horizon of $H = 3$ steps are
+\begin{equation}
+t^{*}_{ij} = -\frac{p_{ij} \cdot v_{ij}}{\lVert v_{ij} \rVert^{2}}, \qquad
+d^{*}_{ij} = \left\lVert p_{ij} + v_{ij}\, \text{clip}(t^{*}_{ij}, 0, H) \right\rVert .
+\label{eq:cpa}
+\end{equation}
+Two UAVs are connected by a conflict edge when $d^{*}_{ij} < 9$~m, three collision distances, and $0 \le t^{*}_{ij} \le H$.
+The number of edges of UAV $i$ is its conflict neighbourhood count $\ncon$.
+The neighbours are sorted by TCPA, and the first four fill the neighbour slots with their relative position, relative velocity and an occupancy flag.
+Sorting by TCPA replaces the learned attention of IGAT-MARL with a fixed priority rule, so that the input size of the actor does not depend on $N$.
+
+\textit{LiDAR.}
+Following the LiDAR sensor of DA-MAPPO~\cite{sheng2026}, 24 beams return the distance to the nearest obstacle surface or boundary up to 100~m.
+
+\textit{Time-to-collision.}
+For each UAV the environment computes the time-to-collision with another UAV, $\tau^{\text{uav}}_i$, as the smallest TCPA over its conflict edges, and the time-to-collision with an obstacle, $\tau^{\text{obs}}_i$, as the number of steps until the UAV reaches the collision boundary of an obstacle at its current velocity.
+The time-to-collision used by the PAH is $\tcol = \min(\tau^{\text{uav}}_i, \tau^{\text{obs}}_i, H)$, so that $\tcol = 3$ means that no collision is predicted within the horizon.
+
+\subsection{Reward Design}\label{sec:reward}
+Each UAV receives two reward signals per step.
+The mission reward rewards progress towards the assigned target and penalizes the remaining distance,
+\begin{equation}
+r^{m}_i = 0.4\, \frac{v_i \cdot \hat{u}_i}{v_{\max}} - 0.3\, \frac{d_{\text{target},i}}{W},
+\label{eq:rmission}
+\end{equation}
+where $\hat{u}_i$ is the unit vector to the assigned target and $v_{\max} = 5$~m per step; a shared completion bonus of 20 is added when all UAVs have reached their targets.
+The safety reward depends on the clearance $c_i$, the smaller of the distance to the nearest other UAV and to the nearest obstacle surface,
+\begin{equation}
+r^{s}_i =
+\begin{cases}
+-10 & c_i < 3, \\
+-(20 - c_i)/17 & 3 \le c_i < 20, \\
+0 & \text{otherwise}.
+\end{cases}
+\label{eq:rsafety}
+\end{equation}
+Methods with a single value function learn from the fixed combination $r_i = 0.5\, r^{m}_i + 0.5\, r^{s}_i$, which is the usual static weighting.
+
+\subsection{MAPPO with a Two-Head Critic}\label{sec:mappo}
+All UAVs share one actor with two hidden layers of 64 units, which outputs the mean of a diagonal Gaussian over the two velocity components.
+The actor is trained with the clipped surrogate objective of PPO~\cite{schulman2017},
+\begin{equation}
+L^{\text{clip}}(\theta) = \mathbb{E}\left[\min\left(\rho_{t}\tilde{A}_{t}, \text{clip}(\rho_{t}, 1-\epsilon, 1+\epsilon)\tilde{A}_{t}\right)\right],
+\label{eq:ppo}
+\end{equation}
+where $\rho_t$ is the probability ratio between the new and the old policy and $\tilde{A}_t$ is the advantage used for the update.
+The centralized critic receives the concatenated observations of all UAVs and ends in two linear heads, $V^{m}$ for the mission return and $V^{s}$ for the safety return.
+The two advantages $\hat{A}^{m}$ and $\hat{A}^{s}$ are computed separately with generalized advantage estimation~\cite{schulman2016}, normalized over the batch to $z(\cdot)$, and combined as
+\begin{equation}
+\tilde{A}_{i,t} = \alpha_{i,t}\, z(\hat{A}^{m}_{i,t}) + (1 - \alpha_{i,t})\, z(\hat{A}^{s}_{i,t}),
+\label{eq:mixed}
+\end{equation}
+with the arbitration weight $\alpha \in [0.1, 0.9]$.
+A value close to 0.9 lets the update follow mainly the mission advantage, and a value close to 0.1 mainly the safety advantage.
+The methods compared in this paper differ in how $\alpha$ is determined.
+
+\subsection{Why the Weight Must Not Follow the Policy Gradient}\label{sec:bias}
+A natural way to learn $\alpha$ is to train it jointly with the actor through the policy objective.
+From \eqref{eq:mixed},
+\begin{equation}
+\frac{\partial \tilde{A}_{i,t}}{\partial \alpha_{i,t}} = z(\hat{A}^{m}_{i,t}) - z(\hat{A}^{s}_{i,t}).
+\label{eq:biasgrad}
+\end{equation}
+Ascending the surrogate objective therefore moves $\alpha$ towards whichever normalized advantage is larger.
+In a dangerous state the safety advantage is strongly negative because a collision may follow, so the mission advantage is the larger one and the gradient increases $\alpha$, that is, it shifts the update towards the mission objective.
+The more dangerous the state, the stronger the push.
+An arbitration weight learned through the policy objective is thus biased against safety by construction, independently of the network that produces it.
+For this reason the PAH described next learns $\alpha$ outside the policy objective.
+
+\subsection{Priority Arbitration Head}\label{sec:pah}
+The PAH avoids this bias by learning a quantity that does not depend on the actor loss.
+Its three inputs, normalized to $[0,1]$, are
+\begin{equation}
+x_i = \left(\frac{\tau_{\text{collision},i}}{H}, \frac{d_{\text{target},i}}{d_{\max}}, \frac{n_{\text{conflict},i}}{N-1}\right),
+\label{eq:pahinput}
+\end{equation}
+where $d_{\max} = 707.1$~m is the diagonal of the world.
+A feedforward network with one hidden layer of 32 ReLU units and a sigmoid output predicts the risk $p_i \in (0,1)$ that a safety cost lies ahead, and the arbitration weight is
+\begin{equation}
+\alpha_i = 0.9 - 0.8\, p_i .
+\label{eq:pahalpha}
+\end{equation}
+The PAH is trained by regression on the observed safety cost,
+\begin{equation}
+y_{i,t} = \text{clip}\left(-\frac{R^{s}_{i,t}}{\kappa}, 0, 1\right), \qquad
+L^{\text{PAH}} = \mathbb{E}\left[(p_{i,t} - y_{i,t})^{2}\right],
+\label{eq:pahloss}
+\end{equation}
+where $R^{s}_{i,t} = \hat{A}^{s}_{i,t} + V^{s}(s_t)$ is the safety return already used by the critic and $\kappa = 10$ is the magnitude of the collision penalty.
+A target of 1 indicates that a collision followed the situation, and 0 that no safety cost followed.
+The weight $\alpha$ is detached from the computational graph of the actor loss, so no policy gradient reaches the PAH.
+All parameters are trained with one Adam optimizer~\cite{kingma2015} on
+\begin{equation}
+L = -L^{\text{clip}} + c_v L^{V} - c_e \mathcal{H}[\pi_\theta] + c_p L^{\text{PAH}},
+\label{eq:loss}
+\end{equation}
+with $c_v = 0.5$, $c_e = 0.003$ and $c_p = 1$.
+The PAH is used only during training, so it adds no computation during flight.
+\Cref{alg:train} summarizes the procedure.
+
+\begin{algorithm}[!t]
+\caption{Training of MAPPO with the Priority Arbitration Head}
+\label{alg:train}
+\begin{algorithmic}[1]
+\Require environment of one stage, shared actor $\pi_\theta$, two-head critic $(V^{m}, V^{s})$, PAH $f_\phi$
+\While{fewer than 8000 episodes completed}
+  \State collect a rollout of 512 steps: actions $a_i \sim \pi_\theta(\cdot \mid o_i)$; store $o_i$, $r^{m}_i$, $r^{s}_i$ and the PAH inputs $x_i$
+  \State compute $\hat{A}^{m}$, $\hat{A}^{s}$ with GAE and the returns $R^{m}$, $R^{s}$
+  \For{10 epochs, minibatches of 64 UAV steps}
+    \State $p \gets f_\phi(x)$; \ $\alpha \gets \text{stopgrad}(0.9 - 0.8\, p)$
+    \State $\tilde{A} \gets \alpha\, z(\hat{A}^{m}) + (1-\alpha)\, z(\hat{A}^{s})$ \Comment{\eqref{eq:mixed}}
+    \State $y \gets \text{clip}(-R^{s}/\kappa, 0, 1)$ \Comment{\eqref{eq:pahloss}}
+    \State update all parameters with Adam on \eqref{eq:loss}
+  \EndFor
+\EndWhile
+\State \Return the actor $\pi_\theta$ (critic and PAH are discarded)
+\end{algorithmic}
+\end{algorithm}

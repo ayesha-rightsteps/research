@@ -1,0 +1,34 @@
+\section{Related Work}\label{sec:related}
+
+\subsection{Multi-Agent Reinforcement Learning}
+Cooperative multi-UAV control is naturally modelled as a decentralized partially observable Markov decision process (Dec-POMDP)~\cite{oliehoek2016}, for which exact solution is intractable even for finite horizons~\cite{bernstein2002}.
+Deep reinforcement learning made large policies trainable from experience~\cite{mnih2015}, and CTDE methods extend it to multi-agent systems by letting a centralized critic use global information during training while each actor acts on its own observation~\cite{lowe2017}.
+Yu et al. showed that MAPPO, PPO~\cite{schulman2017} with a shared actor and a centralized value function, matches more complex methods on cooperative benchmarks when it is implemented carefully~\cite{yu2022}.
+Independent PPO (IPPO), in which each agent's critic sees only its own observation, is a competitive baseline in some settings~\cite{dewitt2020}.
+MAPPO, IPPO and the recurrent variant RMAPPO are the learning baselines of DA-MAPPO~\cite{sheng2026}, and they are therefore also compared in this paper.
+
+\subsection{Target Assignment for Multiple UAVs}
+Assigning one target to each UAV is an instance of single-task, single-robot, instantaneous task allocation~\cite{gerkey2004}, which reduces to the linear assignment problem that the Hungarian algorithm solves exactly in polynomial time~\cite{kuhn1955}.
+Consensus-based auctions provide decentralized alternatives~\cite{choi2009}.
+These methods decide who goes where, but not how the vehicles move.
+Learning-based work has started to combine the two.
+Kong et al. train a target assignment network on labels from the Hungarian algorithm and pair it with a TD3 path planner for five UAVs among moving obstacles~\cite{kong2024}.
+DA-MAPPO goes further and solves a minimum-cost Hungarian assignment at every decision step inside the observation of a MAPPO policy; with dynamic targets it reports mission success rates of 90\% to 99\% with three UAVs in a three-dimensional simulator~\cite{sheng2026}.
+Neither study models conflicts between UAVs explicitly, and both use fixed reward coefficients.
+Other recent work addresses single-UAV path planning in dynamic scenes~\cite{tang2024,jarray2025}, large swarms without reassignment~\cite{zhang2025}, coalition formation with meta-learning~\cite{poudel2026} and coordination guided by large language models~\cite{wang2025rally,xu2026}.
+
+\subsection{Collision Avoidance}
+Conflict detection predicts whether two vehicles will come too close, usually by extrapolating their velocities and computing the time to the closest point of approach (TCPA) and the distance at that point (DCPA)~\cite{kuchar2000}.
+Velocity obstacle methods then select a velocity outside the set that leads to a collision~\cite{fiorini1998}.
+Learned policies for decentralized collision avoidance were first developed for ground robots~\cite{chen2017,long2018}.
+For aerial vehicles, IGAT-MARL connects two aircraft only when their DCPA is dangerous within a time window and processes the resulting sparse graph with stacked graph attention layers~\cite{rezaee2026,velickovic2018}.
+Yan et al. use spatial and temporal attention for scalable flocking of fixed-wing UAVs~\cite{yan2025}, and Shen et al. prioritize threats by time to closest approach for UAVs in airspace shared with manned aircraft~\cite{shen2026}.
+None of these methods assigns targets to the vehicles.
+
+\subsection{Balancing Mission and Safety}
+Multi-objective reinforcement learning treats the reward as a vector and studies how a policy should trade off its components~\cite{roijers2013,hayes2022}.
+Abels et al. condition a network on a weight vector so that one policy can serve any weights, but the weights are supplied from outside at execution time~\cite{abels2019}.
+Reward shaping theory shows that only potential-based terms leave the optimal policy unchanged~\cite{ng1999}; the progress terms and collision penalties used in UAV navigation are not of this form, so their coefficients change which policy is learned.
+Safe reinforcement learning expresses safety as a constraint on an expected cost~\cite{altman1999,achiam2017,garcia2015}, with thresholds or Lagrange multipliers that act globally rather than per situation.
+In the UAV studies above the weights between mission and safety terms are fixed~\cite{sheng2026,rezaee2026,tang2024,jarray2025}.
+To our knowledge, no multi-UAV framework learns a weight that depends on how imminent a collision is, and no study has examined how such a weight should be trained.

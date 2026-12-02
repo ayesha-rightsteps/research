@@ -1,0 +1,9 @@
+{
+  "latex-workshop.latex.recipe.default": "tectonic",
+  "latex-workshop.latex.recipes": [{"name": "tectonic", "tools": ["tectonic"]}],
+  "latex-workshop.latex.tools": [{"name": "tectonic", "command": "tectonic", "args": ["--outdir=%DIR%/build", "--synctex", "--keep-logs", "%DOC%.tex"]}],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "editor.wordWrap": "on",
+  "files.autoSave": "afterDelay"
+}

@@ -1,0 +1,24 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{How an Objective Weight Should Be Learned}
+The main lesson of this study concerns how a state-dependent objective weight is trained, not only whether it is used.
+Letting the weight follow the policy gradient seems natural, but \eqref{eq:biasgrad} shows that this pushes it towards the larger advantage, which in dangerous states is the mission advantage.
+The bias was hidden in the preliminary framework because the two advantages were almost the same signal, and it appeared as soon as the critic separated them.
+Learning the weight from a predicted risk, outside the policy objective, removes the bias while keeping a weight that depends on the situation and is learned from experience.
+The argument does not depend on the UAV setting, so any method that learns state-dependent objective weights through the policy objective is exposed to the same gradient.
+
+\subsection{Size and Source of the Effect}
+The learned weight is the smallest of the measured contributions.
+The conflict graph and the separate safety head together account for most of the gap to the base-paper methods, which agrees with the DA-MAPPO ablation, where the information in the observation decided whether the task could be solved at all~\cite{sheng2026}.
+The benefit of the PAH grows with the difficulty of the task: it is smallest with three UAVs (about $+3.5$ to $+4.8$\pp) and larger with more UAVs and obstacles, where mission and safety disagree more often.
+The PAH did not reduce the loss of separation, and its advantage appears mainly as fewer obstacle collisions.
+We also recomputed the advantages of 80 trained two-head models: the mission and safety advantages were only weakly correlated (0.13 to 0.28), yet the arbitrated advantage of every method remained 92\% to 99\% correlated with the combined one.
+This analysis does not explain where the improvement comes from, and we do not claim that the PAH works by reshaping the advantage as a whole.
+A plausible explanation, not tested here, is that the small part of the signal that changes falls on the rare dangerous states that decide whether an episode ends in a collision.
+
+\subsection{Limitations}
+The confidence interval of the primary result is wide, and the comparison has not been repeated on fresh seeds.
+The hyperparameters were tuned on Plain MAPPO and shared by all methods, so the base-paper methods were not tuned individually and their absolute success rates are far below those reported in the original papers, whose settings differ considerably.
+The comparison is therefore one of coordination mechanisms under equal conditions rather than of the best achievable performance of each method.
+The environment is two-dimensional, with point-mass UAVs, static obstacles and observations without delay, and the number of target reassignments per episode was not recorded.
+The decline of all methods with static targets has no tested explanation; one possibility is that policies trained only with drifting targets rely on that drift.

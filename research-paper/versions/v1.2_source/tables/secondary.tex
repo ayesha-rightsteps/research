@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\centering
+\caption{Secondary measures at Stage~3: average completion time $T_{\text{ave}}$ (steps) and trajectory length per UAV $L_{\text{ave}}$ (m) on successful episodes, and inter-UAV and UAV-obstacle collisions over 2000 evaluation episodes.}
+\label{tab:secondary}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & $T_{\text{ave}}$ & $L_{\text{ave}}$ & UAV-UAV & UAV-obstacle \\
+\midrule
+MAPPO + PAH & \textbf{61} & 173 & 16 & \textbf{330} \\
+Fixed-weight MAPPO & 76 & 199 & 24 & 492 \\
+Hand-coded $\tau$-rule MAPPO & 73 & 182 & 10 & 561 \\
+MAPPO + PAH (no assign.) & 109 & 342 & 127 & 495 \\
+Plain MAPPO & 63 & 171 & 9 & 1106 \\
+IGAT-style MAPPO & 118 & 312 & 215 & 831 \\
+DA-MAPPO (2D) & 103 & 203 & 51 & 1359 \\
+MAPPO & 113 & 214 & 116 & 1412 \\
+IPPO & 177 & 293 & 242 & 1297 \\
+\bottomrule
+\end{tabular}
+\end{table}

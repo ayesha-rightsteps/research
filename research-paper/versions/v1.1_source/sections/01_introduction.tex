@@ -1,0 +1,37 @@
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{T}{eams} of unmanned aerial vehicles (UAVs) are used for disaster response, search and rescue, area surveillance and communication relaying, where several vehicles must operate at the same time in a shared airspace~\cite{hayat2016,chung2018}.
+Two decisions appear in almost every such mission.
+The target assignment decision determines which UAV serves which target, and the collision avoidance decision determines how each UAV moves towards its target without hitting obstacles or other UAVs.
+When targets move and obstacles are perceived only through onboard sensors, both decisions must be repeated during flight.
+
+The two decisions are coupled.
+An assignment that is optimal on a map can send two UAVs across each other's paths or through a cluttered region, and a UAV that deviates to avoid a collision may fall behind its target, so that a different assignment becomes better.
+Classical pipelines nevertheless solve them in separate modules: an assignment solver such as the Hungarian algorithm~\cite{kuhn1955} or a market-based auction~\cite{choi2009} decides the targets, and a planner or a reactive method such as velocity obstacles~\cite{fiorini1998} decides the motion.
+Each module then optimizes only its own part of the problem, and the plan has to be recomputed whenever the scene changes~\cite{govinda2025}.
+
+Multi-agent deep reinforcement learning (MARL) offers an alternative in which each UAV learns a policy from its own observation, and centralized training with decentralized execution (CTDE) has made this practical for cooperative teams~\cite{lowe2017,gronauer2022}.
+Multi-Agent Proximal Policy Optimization (MAPPO), which combines a shared actor with a centralized critic, is a strong and simple CTDE method~\cite{yu2022}.
+Recent work has applied it to UAV coordination, but along separate lines.
+DA-MAPPO solves a Hungarian assignment at every decision step and places its result in each UAV's observation, but represents the other UAVs only by their relative positions and discourages collisions only through a penalty~\cite{sheng2026}.
+IGAT-MARL builds a sparse conflict graph from the time and distance at the closest point of approach and applies graph attention over conflicting neighbours, but its aircraft have no assigned targets~\cite{rezaee2026}.
+
+A second limitation is shared by almost all of these studies: the trade-off between mission progress and safety is fixed by reward coefficients chosen before training~\cite{sheng2026,rezaee2026,tang2024,jarray2025}.
+The appropriate balance, however, depends on the situation.
+When a collision is one decision step away, safety should dominate the update of the policy, and when the airspace around the UAV is clear, progress towards the target should dominate.
+Multi-objective reinforcement learning studies this trade-off~\cite{roijers2013,hayes2022}, but applied work usually fixes linear weights, and safe reinforcement learning usually enforces a global constraint~\cite{altman1999,achiam2017}.
+
+This paper asks whether the weight between the mission and safety objectives can be learned as a function of the current situation of each UAV, within one policy that performs dynamic target assignment and collision avoidance together.
+The main contributions are as follows.
+\begin{enumerate}
+\item A unified MAPPO framework in which each UAV observes its current Hungarian assignment, its neighbours in a dynamic conflict graph and a 24-beam LiDAR scan, and in which the centralized critic estimates the mission and safety values with separate heads.
+\item A Priority Arbitration Head (PAH) that predicts the risk of a safety cost from the time-to-collision, the distance to the assigned target and the conflict neighbourhood count, and converts it into a state-dependent arbitration weight between the two advantages.
+\item An analysis showing that an arbitration weight trained through the policy gradient is biased against safety in the most dangerous states, which motivates learning the weight from a predicted risk instead.
+\item A controlled comparison of nine methods, including re-implementations of the base-paper methods, trained with ten seeds under one protocol, and a repetition of the base-paper experiments on obstacle density, target motion, assignment frequency, swarm size and sensor noise.
+\end{enumerate}
+
+The rest of the paper is organized as follows.
+\Cref{sec:related} reviews related work.
+\Cref{sec:method} formulates the problem and describes the framework and the PAH.
+\Cref{sec:setup} describes the compared methods and the evaluation protocol.
+\Cref{sec:results} reports the results, \cref{sec:discussion} discusses them and \cref{sec:conclusion} concludes the paper.

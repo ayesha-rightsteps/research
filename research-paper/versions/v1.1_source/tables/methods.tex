@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\caption{Compared methods. All share the environment, the network width and the training budget.}
+\label{tab:methods}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Method & Critic & Assignment & Arbitration weight / difference \\
+\midrule
+MAPPO + PAH (proposed) & two heads & real-time & learned risk (PAH) \\
+Fixed-weight MAPPO & two heads & real-time & $\alpha = 0.5$ \\
+Hand-coded $\tau$-rule MAPPO & two heads & real-time & $\alpha = 0.1 + 0.8\,\tcol/3$ \\
+MAPPO + PAH (no assignment) & two heads & UAV $i$ to target $i$ & learned risk (PAH) \\
+Plain MAPPO & one head & real-time & combined reward \\
+\midrule
+DA-MAPPO (2D)~\cite{sheng2026} & one head & real-time & all other UAVs observed \\
+MAPPO~\cite{yu2022} & one head & fixed at reset & all other UAVs observed \\
+IPPO~\cite{dewitt2020} & local & fixed at reset & local critic \\
+IGAT-style MAPPO~\cite{rezaee2026} & one head & fixed at reset & graph attention actor \\
+\bottomrule
+\end{tabular}
+\end{table*}

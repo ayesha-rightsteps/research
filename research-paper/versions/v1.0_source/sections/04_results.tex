@@ -1,0 +1,126 @@
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Compared Methods}
+\Cref{tab:methods} lists the nine compared methods.
+The first five share the same agent, observation and training code and differ only in the source of $\alpha$, the number of value heads or the assignment mode, so they form a controlled ablation.
+Fixed-weight MAPPO uses the usual equal weight of 0.5 and is the baseline of the primary hypothesis.
+Hand-coded $\tau$-rule MAPPO computes $\alpha$ from the time-to-collision with a fixed formula and tests whether learning adds value beyond a reasonable rule.
+The remaining four methods re-implement the base papers in the same environment.
+MAPPO and DA-MAPPO (2D) observe the relative positions of all other UAVs in place of the conflict neighbour slots, as in DA-MAPPO~\cite{sheng2026}; MAPPO keeps the assignment found at the start of the episode, while DA-MAPPO (2D) reassigns at every step.
+The IGAT-style method processes each UAV's conflict neighbours with two blocks of two graph attention layers with four heads and residual connections~\cite{rezaee2026,velickovic2018}.
+RMAPPO, the recurrent baseline of DA-MAPPO, was also trained with GRU networks~\cite{cho2014}, but all six of its runs collapsed to deterministic behaviour under the shared hyperparameters and reached 0\% mission success, so it is excluded from the comparison.
+
+\input{tables/methods}
+
+\subsection{Training and Evaluation Protocol}
+Every run trains one method at one stage from random initialization for 8000 episodes, with rollouts of 512 steps, 10 epochs per rollout, minibatches of 64 UAV steps, a learning rate of $3 \times 10^{-4}$, $\gamma = 0.99$, $\lambda = 0.95$ and a clipping parameter of 0.2.
+All hyperparameters are identical for every method.
+The size of the danger zone, the collision penalty and the obstacle density were tuned once, on Plain MAPPO only, with two seeds that were never used for results, and then frozen.
+Each method was trained with ten seeds at each stage, which gives 180 models for the nine methods.
+Every model was evaluated on the same 200 episodes, fixed by one evaluation seed, with the mean action of the policy.
+We report the mission success rate (MSR) as the mean over seeds with the half-width of its 95\% confidence interval, and compare two methods through the difference of their means with a 95\% Welch confidence interval~\cite{welch1947}.
+A difference is called significant when its interval excludes zero.
+Following recommendations for reliable evaluation in deep reinforcement learning~\cite{henderson2018,agarwal2021}, the primary comparison, MAPPO + PAH against Fixed-weight MAPPO at Stage~3, and its acceptance rule were fixed before the final training runs; all other comparisons are secondary and uncorrected for multiplicity.
+
+\section{Results}\label{sec:results}
+
+\subsection{Why the Initial Design Failed}\label{sec:biasresult}
+A preliminary framework with point obstacles, four proximity sensors and a single critic produced the same mission success whatever the source of $\alpha$: 89.2\%, 87.5\% and 89.5\% with five UAVs for the fixed weight, the $\tau$-rule and a policy-gradient PAH.
+Diagnostic checks showed why.
+Between 94\% and 100\% of the collisions were with obstacles that the time-to-collision did not cover, and with one critic the arbitrated advantage correlated 0.95 to 1.00 with the combined advantage, so the weight had nothing to decide.
+The final framework therefore uses circular obstacles, a LiDAR, a time-to-collision that includes obstacles and the two-head critic.
+With these changes the policy-gradient PAH was trained again, and its behaviour matched \eqref{eq:biasgrad}.
+Its first Stage~3 run reached 56.0\% mission success in training-time evaluations against 86.5\% for the $\tau$-rule with the same seed.
+Over 100 evaluation episodes of that model, the learned correction of $\alpha$ took its largest permitted value in the 134 states where a collision was less than one step away, so the weight moved towards the mission objective exactly where safety mattered most.
+This observation motivated the risk-based PAH of \cref{sec:pah}, which was introduced once, before any final run.
+
+\subsection{Comparison of All Methods}
+\Cref{tab:main} and \cref{fig:main} report the results.
+MAPPO + PAH achieved the highest mission success at both stages, 86.8\% with five UAVs and 82.7\% with eight UAVs, and also the lowest collision rate.
+Timeouts were rare for every method except IPPO, so almost every failure was a collision.
+The base-paper methods ranked in the order IGAT-style MAPPO, DA-MAPPO (2D), MAPPO and IPPO, which already reflects the value of the conflict graph and of real-time reassignment.
+All methods performed worse at Stage~3, but the decrease was 4.1\pp for MAPPO + PAH against 24.7\pp for Plain MAPPO and 40.4\pp for IPPO.
+
+\input{tables/main_results}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{main_fig1_success_all_methods.png}
+\caption{Mission success rate of all methods at Stage~2 (five UAVs) and Stage~3 (eight UAVs). Bars show the mean over ten seeds, error bars the 95\% confidence interval.}
+\label{fig:main}
+\end{figure}
+
+\Cref{tab:secondary} gives the secondary measures at Stage~3.
+MAPPO + PAH also completed the mission fastest, in 61 steps against 76 for the fixed weight, so its higher success was not bought with slower flight.
+Without assignment, successful trajectories were about twice as long (342~m against 173~m), because UAVs kept pursuing targets that had drifted away.
+UAV-obstacle collisions exceeded inter-UAV collisions by an order of magnitude for every method, so obstacles remained the main source of failure.
+
+\input{tables/secondary}
+
+\subsection{Primary Hypothesis}
+With eight UAVs, the learned weight improved mission success over the fixed weight by $+8.6$\pp, with a 95\% confidence interval from $+1.7$ to $+15.4$\pp.
+The interval lies entirely above zero, so the primary hypothesis is accepted; MAPPO + PAH was higher for 9 of the 10 seeds.
+The interval is wide, and the data support an improvement between about 2 and 15 percentage points rather than a precise value.
+With five UAVs the improvement was similar, $+7.0$\pp [$+2.8$, $+11.1$].
+Against the hand-coded rule, the learned weight was clearly better with eight UAVs, $+11.3$\pp [$+4.6$, $+17.9$], but not with five, where the difference of $+2.0$\pp was not significant.
+Excluding seed 42, on which the bias of the initial design had been observed, changed the primary difference only to $+7.9$\pp [$+0.7$, $+15.1$].
+
+\subsection{Ablation}
+Because neighbouring methods in \cref{tab:methods} differ in one component, the 53.9\pp gap between DA-MAPPO (2D) and MAPPO + PAH at Stage~3 can be decomposed into controlled steps (\cref{fig:gap}).
+Replacing the positions of all other UAVs by the conflict graph features contributed $+15.4$\pp; adding the separate safety head together with the arbitrated advantage at a fixed weight contributed $+30.0$\pp; and replacing the fixed weight by the PAH contributed the final $+8.6$\pp.
+Removing the assignment from the full framework reduced mission success by 14.3\pp at Stage~3 [$+6.3$, $+22.3$] but only by a non-significant 3.4\pp at Stage~2.
+Every component therefore contributes in the harder setting, and the learned weight is the smallest of the contributions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{main_fig3_gap_breakdown.png}
+\caption{Decomposition of the difference between DA-MAPPO (2D) and MAPPO + PAH into controlled steps, with 95\% Welch confidence intervals for each step.}
+\label{fig:gap}
+\end{figure*}
+
+\subsection{Behaviour of the Learned Weight}
+\Cref{fig:alpha} shows the arbitration weight grouped by the time-to-collision of the state.
+The learned weight follows the danger: it was about 0.13 at Stage~2 and 0.19 at Stage~3 when a collision was less than one step away, and about 0.85 and 0.81 when no collision was predicted.
+At one to two steps from a collision the PAH already used 0.25 and 0.32, while the hand-coded rule still used 0.51, so the learned weight turns towards safety earlier than the formula.
+This is consistent with what the PAH learns, since the observed safety cost often follows a situation by more than one step.
+Most danger signals came from obstacles, 89\% at Stage~2 and 80\% at Stage~3.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{p1b_fig3_alpha_by_tau.png}
+\caption{Arbitration weight $\alpha$ used by each method as a function of the time-to-collision of the state. Low values give priority to the safety advantage.}
+\label{fig:alpha}
+\end{figure}
+
+\subsection{Generalization to the Base-Paper Conditions}
+The experiments of the base papers were repeated on the trained models without retraining, changing one condition at a time.
+With 10 to 50 obstacles, every method declined, and MAPPO + PAH ranked first at every density at both stages (\cref{fig:density}); at Stage~3 it fell from 93.5\% to 40.4\%, while the methods without a conflict graph fell to about 2\% to 3\%.
+When targets stopped moving, every method performed worse, which differs from DA-MAPPO, where static targets are the easier condition; MAPPO + PAH declined least, 7.0\pp at Stage~3 against 15.0\pp for the fixed weight.
+Updating the assignment only every 50 steps reduced mission success by 0.7 to 3.8\pp.
+From three to ten UAVs, the Stage~3 model of MAPPO + PAH declined by 10.0\pp, the fixed weight by 17.4\pp and the IGAT-style method by 44.8\pp (\cref{fig:swarm}).
+Gaussian LiDAR noise of up to 10\% of the range cost no method more than about 3\pp.
+\Cref{fig:lead} collects the improvement over the fixed weight in all 31 test conditions; its confidence interval lies above zero in every condition.
+These conditions share the same ten training seeds and are not independent confirmations, but they show that the improvement is not tied to one setting.
+MAPPO + PAH did not reduce the loss of separation of IGAT-MARL, with 0.63 events per episode at Stage~3 against 0.55 for the fixed weight.
+Decision time was the same for both, about 0.05~ms per step for the whole swarm on one processor thread, and about six times longer for the IGAT-style actor.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{p3_fig1_density.png}
+\caption{Mission success rate against the number of obstacles, evaluated without retraining.}
+\label{fig:density}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{p3_fig5_swarm.png}
+\caption{Mission success rate against the number of UAVs for the methods whose actor does not depend on the swarm size.}
+\label{fig:swarm}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{p3_fig2_pah_lead.png}
+\caption{Improvement of MAPPO + PAH over Fixed-weight MAPPO in all 31 test conditions, with 95\% Welch confidence intervals.}
+\label{fig:lead}
+\end{figure*}

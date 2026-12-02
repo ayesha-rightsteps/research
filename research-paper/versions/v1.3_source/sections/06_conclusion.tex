@@ -1,0 +1,8 @@
+\section{Conclusion}\label{sec:conclusion}
+
+This paper presented a unified MAPPO framework for joint dynamic target assignment and collision avoidance in multi-UAV systems, in which each UAV observes its Hungarian assignment, its conflict graph neighbours and a LiDAR scan, and a Priority Arbitration Head sets a state-dependent weight between the mission and safety advantages.
+We showed that a weight trained through the policy gradient is biased against safety by construction, and that learning it instead from the observed safety cost removes this bias.
+In a controlled comparison of nine methods with ten seeds each, the proposed framework achieved the highest mission success, 86.8\% with five UAVs and 82.7\% with eight, and the learned weight improved mission success over a fixed weight by 8.6 percentage points with eight UAVs, an improvement that remained significant in all 31 test conditions taken from the base papers.
+The effect of the learned weight is modest compared with that of the conflict graph and the separate safety head, but it is consistent.
+
+Future work will repeat the primary comparison on fresh seeds, analyse the states in which the learned weight differs from the fixed weight, provide the predicted risk to the actor during execution, and move the framework to three-dimensional flight dynamics with moving obstacles and communication delays in a physics simulator.
